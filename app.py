@@ -4,7 +4,7 @@ Verificador de nomes no Registro.br
 Uso:  python app.py
 Depois abra http://localhost:8000 no navegador.
 Só usa a biblioteca padrão do Python 3.8+ (nada para instalar).
-"""
+""" 
 import json, re, sys, time, unicodedata, urllib.request, urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
