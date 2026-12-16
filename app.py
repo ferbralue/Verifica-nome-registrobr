@@ -9,7 +9,9 @@ import json, re, sys, time, unicodedata, urllib.request, urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
-PORT = 8000
+import os
+
+PORT = int(os.environ.get("PORT", 8000))
 RDAP = "https://rdap.registro.br/domain/"
 TLDS_PERMITIDOS = {"com.br", "net.br", "br"}
 
@@ -214,7 +216,9 @@ $("#csv").onclick = () => {
 """
 
 if __name__ == "__main__":
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"Pronto! Abra http://localhost:{PORT} no navegador (Ctrl+C para sair).")
-    try: srv.serve_forever()
-    except KeyboardInterrupt: sys.exit(0)
+    srv = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+    print(f"Servidor iniciado na porta {PORT}")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        sys.exit(0)
